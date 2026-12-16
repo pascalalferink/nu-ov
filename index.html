@@ -1,0 +1,442 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a50040" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18151c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="nu-ov.svg">
+  <title>9292-ritlinks maken</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary: #a50040;
+      --brand-purple: #8e53c6;
+      --brand-blue: #5e8fcf;
+      --brand-dark: #810404;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #17243b;
+      background: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: clamp(24px, 6vw, 48px);
+      background: #fff;
+      border: 1px solid #e3e9f2;
+      border-radius: 0 20px 60px 20px;
+      box-shadow: 0 16px 48px rgba(58, 23, 59, 0.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      letter-spacing: -0.035em;
+    }
+
+    h1,
+    h2,
+    h3,
+    label {
+      color: var(--brand-primary);
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .site-logo {
+      width: 64px;
+      height: 64px;
+      flex: none;
+      object-fit: contain;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: #52617a;
+      line-height: 1.6;
+    }
+    #route-form {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+
+    input[type="text"],
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #b8c5d8;
+      border-radius: 10px;
+      color: inherit;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input[type="text"]:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--brand-blue);
+      outline-offset: 3px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--brand-primary);
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--brand-dark);
+    }
+
+    #message {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+      color: var(--brand-dark);
+    }
+
+    #results {
+      margin-top: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--brand-purple);
+    }
+
+    #results h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    #results ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #route-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .route-item {
+      padding: 14px;
+      border: 1px solid #e3e9f2;
+      border-radius: 12px;
+    }
+
+    .route-item h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    #add-route-heading {
+      margin: 20px 0 16px;
+      font-size: 1.2rem;
+    }
+
+    #results a {
+      display: inline-flex;
+      padding: 10px 14px;
+      border: 1px solid var(--brand-blue);
+      border-radius: 9px;
+      color: var(--brand-primary);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    #results a:hover {
+      background: rgb(94 143 207 / 10%);
+      text-decoration: underline;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        color: #f0eaf2;
+        background: #18151c;
+      }
+
+      main {
+        background: #24202a;
+        border-color: #514659;
+        box-shadow: 0 16px 48px rgb(0 0 0 / 30%);
+      }
+
+      h1,
+      h2,
+      h3,
+      label,
+      #results a {
+        color: #ffc5c5;
+      }
+
+      .intro {
+        color: #d3c9d7;
+      }
+
+      input[type="text"],
+      textarea {
+        background: #18151c;
+        border-color: #a99caf;
+      }
+
+      input[type="text"]::placeholder,
+      textarea::placeholder {
+        color: #bdb1c1;
+      }
+
+      #message {
+        color: #ffc5c5;
+      }
+
+      #results {
+        border-color: #cbb9dd;
+      }
+
+      .route-item {
+        border-color: #514659;
+      }
+
+      #results a:hover {
+        background: rgb(186 189 192 / 15%);
+      }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <img class="site-logo" src="nu-ov.svg" alt="NU OV">
+      <h1>Maak je 9292-ritlinks</h1>
+    </header>
+    <p class="intro">Plak een link uit de 9292-reisplanner. Je krijgt links voor de heenweg en terugweg, beide met een vertrektijd op basis van het huidige moment.</p>
+
+    <section id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Je links</h2>
+      <div id="route-list"></div>
+    </section>
+
+    <form id="route-form">
+      <h2 id="add-route-heading" hidden>Voeg nog een route toe</h2>
+      <label for="route-label">Label (optioneel)</label>
+      <input id="route-label" name="route-label" type="text" placeholder="Bijvoorbeeld: Woon-werkverkeer">
+      <label for="route-url">9292-reisplannerlink</label>
+      <textarea id="route-url" name="route-url" rows="3" placeholder="https://9292.nl/reisplanner/..." required></textarea>
+      <button type="submit">Maak links</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const storageKey = "9292-routes";
+    const legacyStorageKey = "9292-route-url";
+    const form = document.getElementById("route-form");
+    const labelInput = document.getElementById("route-label");
+    const input = document.getElementById("route-url");
+    const message = document.getElementById("message");
+    const results = document.getElementById("results");
+    const routeList = document.getElementById("route-list");
+    const addRouteHeading = document.getElementById("add-route-heading");
+    let savedRoutes = [];
+
+    function createRouteLinks(value) {
+      let originalUrl;
+      try {
+        originalUrl = new URL(value.trim());
+      } catch {
+        return { error: "Vul een geldige 9292-link in." };
+      }
+
+      const allowedHosts = ["9292.nl", "www.9292.nl"];
+      const segments = originalUrl.pathname.split("/");
+      if (
+        originalUrl.protocol !== "https:" ||
+        !allowedHosts.includes(originalUrl.hostname.toLowerCase()) ||
+        segments[1] !== "reisplanner" ||
+        !segments[2] ||
+        !segments[3] ||
+        segments[4] !== "Departure" ||
+        !segments[5]
+      ) {
+        return { error: "Deze link lijkt geen volledige 9292-reisplannerlink te zijn." };
+      }
+
+      const cleanedSegments = segments.slice(0, 4);
+      const outboundUrl = new URL(originalUrl.href);
+      const departure = new Date().toISOString().slice(0, 16).replace(":", "");
+      outboundUrl.pathname = [...cleanedSegments, "Departure", departure].join("/");
+
+      const returnUrl = new URL(originalUrl.href);
+      returnUrl.pathname = [
+        cleanedSegments[0],
+        cleanedSegments[1],
+        cleanedSegments[3],
+        cleanedSegments[2],
+        "Departure",
+        departure
+      ].join("/");
+
+      return { outbound: outboundUrl.href, return: returnUrl.href };
+    }
+
+    function renderRoutes() {
+      routeList.replaceChildren();
+      let displayedRoutes = 0;
+
+      savedRoutes.forEach((savedRoute) => {
+        const routeLinks = createRouteLinks(savedRoute.url);
+        if (routeLinks.error) {
+          return;
+        }
+
+        displayedRoutes += 1;
+        const routeItem = document.createElement("article");
+        routeItem.className = "route-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = savedRoute.label || `Route ${displayedRoutes}`;
+
+        const links = document.createElement("ul");
+        const outboundItem = document.createElement("li");
+        const outboundLink = document.createElement("a");
+        outboundLink.href = routeLinks.outbound;
+        outboundLink.textContent = "Heenweg";
+        outboundItem.append(outboundLink);
+
+        const returnItem = document.createElement("li");
+        const returnLink = document.createElement("a");
+        returnLink.href = routeLinks.return;
+        returnLink.textContent = "Terugweg";
+        returnItem.append(returnLink);
+
+        links.append(outboundItem, returnItem);
+        routeItem.append(heading, links);
+        routeList.append(routeItem);
+      });
+
+      results.hidden = displayedRoutes === 0;
+      addRouteHeading.hidden = displayedRoutes === 0;
+      return displayedRoutes;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.textContent = "";
+
+      const submittedUrl = input.value.trim();
+      const routeLinks = createRouteLinks(submittedUrl);
+      if (routeLinks.error) {
+        message.textContent = routeLinks.error;
+        return;
+      }
+
+      savedRoutes.push({
+        url: submittedUrl,
+        label: labelInput.value.trim()
+      });
+      renderRoutes();
+      labelInput.value = "";
+      input.value = "";
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(savedRoutes));
+      } catch {
+        message.textContent = "De route is toegevoegd, maar kon niet in deze browser worden opgeslagen.";
+      }
+    });
+
+    try {
+      const storedRoutes = localStorage.getItem(storageKey);
+      if (storedRoutes !== null) {
+        const parsedRoutes = JSON.parse(storedRoutes);
+        if (!Array.isArray(parsedRoutes)) {
+          throw new Error("Stored routes must be an array.");
+        }
+        savedRoutes = parsedRoutes.map((route) => {
+          if (typeof route === "string") {
+            return { url: route, label: "" };
+          }
+          if (
+            route &&
+            typeof route.url === "string" &&
+            (route.label === undefined || typeof route.label === "string")
+          ) {
+            return { url: route.url, label: route.label || "" };
+          }
+          throw new Error("Stored route has an invalid format.");
+        });
+        const normalizedRoutes = JSON.stringify(savedRoutes);
+        if (normalizedRoutes !== storedRoutes) {
+          try {
+            localStorage.setItem(storageKey, normalizedRoutes);
+          } catch {
+            message.textContent = "De bestaande routes zijn geladen, maar konden niet in deze browser worden bijgewerkt.";
+          }
+        }
+      } else {
+        const legacyUrl = localStorage.getItem(legacyStorageKey);
+        if (legacyUrl !== null) {
+          savedRoutes = [{ url: legacyUrl, label: "" }];
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(savedRoutes));
+            localStorage.removeItem(legacyStorageKey);
+          } catch {
+            message.textContent = "De bestaande route is geladen, maar kon niet als lijst worden bijgewerkt.";
+          }
+        }
+      }
+
+      const hasInvalidRoute = savedRoutes.some((savedRoute) => createRouteLinks(savedRoute.url).error);
+      const displayedRoutes = renderRoutes();
+      if (hasInvalidRoute && displayedRoutes < savedRoutes.length) {
+        message.textContent = "Een of meer opgeslagen routes zijn ongeldig en worden niet getoond.";
+      }
+    } catch {
+      message.textContent = "Opgeslagen routes konden niet uit deze browser worden geladen.";
+    }
+  </script>
+</body>
+</html>
